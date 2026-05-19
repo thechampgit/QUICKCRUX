@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickCrux - Smart Study Companion</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Tesseract.js for OCR -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <!-- Marked.js for Markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body class="light-mode">
+    <nav class="navbar">
+        <div class="logo">QuickCrux ⚡</div>
+        <div class="nav-controls">
+            <div class="api-key-wrapper">
+                <input type="password" id="apiKey" placeholder="Enter Gemini API Key" />
+                <a href="https://aistudio.google.com/app/apikey" target="_blank" class="api-link"
+                    title="Get your free API key here">?</a>
+            </div>
+            <button id="themeToggle" class="icon-btn" aria-label="Toggle Dark Mode">🌙</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="hero">
+            <h1>Turn your notes into <span class="highlight">power</span>.</h1>
+            <p>Paste text or upload a photo of your handwritten notes to get a summary, flashcards, and a quiz
+                instantly.</p>
+        </header>
+
+        <section class="input-section">
+            <div class="input-mode-toggle">
+                <button class="mode-btn active" data-mode="text">Paste Text</button>
+                <button class="mode-btn" data-mode="image">Upload Image</button>
+            </div>
+
+            <div class="input-area" id="textInputArea">
+                <textarea id="noteInput" placeholder="Paste your messy lecture notes here..."></textarea>
+            </div>
+
+            <div class="input-area hidden" id="imageInputArea">
+                <div class="file-upload-box" id="dropZone">
+                    <span class="upload-icon">📷</span>
+                    <p>Drag & drop or click to upload image</p>
+                    <input type="file" id="imageUpload" accept="image/*" hidden>
+                </div>
+                <div id="imagePreviewContainer" class="hidden">
+                    <img id="imagePreview" src="" alt="Note Preview">
+                    <p id="ocrStatus">Ready to scan...</p>
+                    <button id="clearImageBtn" class="text-btn">Clear Image</button>
+                </div>
+            </div>
+
+            <div class="controls">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="genZMode">
+                    <span class="slider"></span>
+                    <span class="label-text">Gen Z Mode (Slang + Emojis) 🤪</span>
+                </label>
+                <button id="generateBtn" class="primary-btn">Generate ✨</button>
+            </div>
+        </section>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="hidden">
+            <div class="loader"></div>
+            <p id="loadingText">Cooking up your study set...</p>
+        </div>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="hidden">
+            <!-- Tabs for results -->
+            <div class="result-tabs">
+                <button class="tab-btn active" data-tab="summary">Summary</button>
+                <button class="tab-btn" data-tab="flashcards">Flashcards</button>
+                <button class="tab-btn" data-tab="quiz">Quiz</button>
+            </div>
+
+            <div class="tab-content active" id="summaryTab">
+                <div class="card summary-card">
+                    <h2>Key Takeaways</h2>
+                    <div id="summaryContent" class="markdown-content"></div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="flashcardsTab">
+                <div class="flashcard-container">
+                    <div class="flashcard-controls">
+                        <button id="prevCard" class="nav-btn">←</button>
+                        <span id="cardCount">1 / 5</span>
+                        <button id="nextCard" class="nav-btn">→</button>
+                    </div>
+
+                    <div class="scene">
+                        <div class="flashcard" id="currentFlashcard">
+                            <div class="card-face card-front">
+                                <div class="card-content">
+                                    <span class="label">Question</span>
+                                    <p id="cardFrontText">Front text</p>
+                                </div>
+                                <div class="instruction">Tap to flip</div>
+                            </div>
+                            <div class="card-face card-back">
+                                <div class="card-content">
+                                    <span class="label">Answer</span>
+                                    <p id="cardBackText">Back text</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="quizTab">
+                <div class="quiz-container" id="quizContainer">
+                    <!-- Quiz items will be injected here -->
+                </div>
+                <div id="quizResult" class="hidden">
+                    <h3>You scored <span id="scoreVal">0</span>/<span id="totalVal">0</span>! 🎓</h3>
+                    <button id="resetQuizBtn" class="secondary-btn">Try Again</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Built with ❤️ for rapid learning.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
